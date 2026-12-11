@@ -1,0 +1,16 @@
+rule_id,rule_name,condition,active
+R-101,Transaction ID Required,transaction_id IS NOT NULL,true
+R-102,Producer Required,producer IS NOT NULL,true
+R-103,Country Required,country IS NOT NULL,true
+R-104,Energy Type Required,energy_type IS NOT NULL,true
+R-105,Energy Value Required,kwh IS NOT NULL,true
+R-106,Positive Energy,kwh > 0,true
+R-107,Maximum Energy,kwh <= 10000,true
+R-108,Valid Country,"country IN ('Italy','Germany','France','Spain','Norway')",true
+R-109,Valid Energy Type,"energy_type IN ('Solar','Wind','Hydro','Nuclear')",true
+R-110,Timestamp Required,transaction_ts IS NOT NULL,true
+R-111,Future Transaction Check,transaction_ts <= current_timestamp(),true
+R-112,Solar Daytime,energy_type != 'Solar' OR hour(transaction_ts) BETWEEN 6 AND 20,true
+R-113,Wind Country Check,"energy_type != 'Wind' OR country IN ('Germany','Norway')",true
+R-114,Producer Format,length(producer) >= 3,true
+R-115,Reasonable Energy,kwh < 50000,false
